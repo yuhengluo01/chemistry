@@ -51,6 +51,19 @@
         "3D科普"
       ],
       "date": "2026-11-29"
+    },
+    {
+      "id": "2026-11-29-lemon-battery-galvanic-cell",
+      "file": "videos/2026-11-29-lemon-battery-galvanic-cell.mp4",
+      "cover": "covers/2026-11-29-lemon-battery-galvanic-cell.jpg",
+      "title": "柠檬也能点亮灯？3分钟看懂原电池",
+      "caption": "插上锌片和铜片，三个柠檬串起来，LED亮了！锌失电子、铜上冒氢气，把一个反应拆成两半，化学能就直接变成了电能。负极正极怎么判断、四个构成条件、“电子不下水，离子不上岸”，再到干电池和Fe-Cu-CuSO₄例题，高一原电池一次看懂。评论区：换成NaOH溶液，Mg和Al谁作负极？",
+      "tags": [
+        "原电池",
+        "高中化学",
+        "3D科普"
+      ],
+      "date": "2026-11-29"
     }
   ]
 }
