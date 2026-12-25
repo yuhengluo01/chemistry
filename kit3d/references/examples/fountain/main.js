@@ -25,9 +25,9 @@ const S1=t=>{// 0-2.5 hook + rewind
  base(t);X_.z.visible=true;const T=t<1.85?t:1.85-(t-1.85)*4.6;const L=T>=0?mix(-.56,-.54,T/2):mix(-.56,-1.12,cl(-T/1.1));hero(T,{L,f:t<1.85?{}:{t0:-1.05-.36},pk:1-P(t,2.1,.4)});look(...HC);fluid()};
 const fluid=()=>C.FE(fp);
 const S2=t=>{base(t);
- if(t<4.12){const q=.68*ss(P(t,2.86,.22))*(1-.35*P(t,3.7,.4));rig.set({L:-1.29,B:-2.05,T:-2.05,bulb:q,dre:Math.min(.85,q*1.25)});fing.visible=true;const ap=1-eo(P(t,2.5,.38));fing.a.position.set(1.5*ap,-.10*ap,.12*ap-.05*q);fing.b.position.set(1.5*ap,.05*ap,-.10*ap+.05*q);
+ if(t<4.12){const q=t<2.86?0:Math.max(0,.86*(1-Math.exp(-11*(t-2.86))*Math.cos(17*(t-2.86)))*(1-.45*ss(P(t,3.6,.5))));rig.set({L:-1.29,B:-2.05,T:-2.05,bulb:q,dre:Math.min(.85,q*1.25)});fing.visible=false;const ap=1-eo(P(t,2.5,.38));fing.a.position.set(1.5*ap,-.10*ap,.12*ap-.05*q);fing.b.position.set(1.5*ap,.05*ap,-.10*ap+.05*q);
   for(let i=0;i<22;i++){const u=t-(3.0+i*.040);if(u<0)continue;const a=hsh(i,2)*TAU,vr=.10+.34*hsh(i,3),v=1.35+1.0*hsh(i,4);const y=-.82+v*u-1.9*u*u;const x=.135+Math.cos(a)*vr*u,z=Math.sin(a)*vr*u;if(y<-1.06||Math.hypot(x,z)>C.rAt(y)-.03)continue;C.drop(x,y,z,i%3==0?.050+.018*hsh(i,5):.016+.020*hsh(i,5),Math.cos(a)*vr*.4,(v-3.8*u)*.5,0,0)}
-  look([.55,-1.25,kf(t,[[2.5,5.0],[4.1,4.6]])],[.05,-1.50,0],24)}
+  look([.42,-1.22,kf(t,[[2.5,4.5],[4.1,4.0]])],[.07,-1.42,0],24)}
  else if(t<6.04){const T=kf(t,[[4.12,-2.05],[4.6,-1.80],[5.55,-.62],[6.02,.05]],x=>x);rig.set({L:-1.29,B:-2.05-.03*P(t,4.2,1.8),T,BW:.010});const y=kf(t,[[4.12,-1.95],[4.7,-1.72],[5.6,-.62],[6.04,-.08]]);look([-.75,y+.22,3.9],[-.03,y+.02,0],24);C.drop(-.075,T+.005,.0,.030,0,0,0,0)}
  else{const u=t-6.06,L=lvl(u-.7)-(.0);hero(t,{L,B:-2.10-.12*P(u,.2,1.2),f:{t0:6.06},pk:P(u,.2,.4)});look([.0+.0*u,-.35,kf(t,[[6.04,8.6],[7.32,8.2]])],[0,-.80,0],25)}fluid()};
 const S3=t=>{base(t);
@@ -225,7 +225,7 @@ const GN=[];for(let i=0;i<1000;i++){const a=hsh(i,221)*TAU,q=1.15*Math.pow(hsh(i
 const S17=t=>{C.FB();J.sky.position.set(0,0,0);for(const o of[J.gr,J.cl,J.gn])o.visible=true;for(const o of[J.w1,J.w2,J.fg])o.visible=false;J.sun.intensity=5.2;Gs.fog.near=2.2;Gs.fog.far=6;J.w1.visible=t>104.35;C.U.uT.value=t;J.wu.uG.value=.05*eo(P(t,104.35,.7));J.wu.uR.value=0;J.w1.position.y=.0;
  GN.forEach(([x,z,s,tl],i)=>{const TT=.42;const gy=J.h(x,z)+s*.75;let y,X=x,Z=z;if(t<tl){const u=1-(tl-t)/TT;const uu=(t-(tl-TT));if(uu<0){y=-50}else{const x0=-1.15+.10*(hsh(i,225)-.5),z0=-.1+.2*(hsh(i,226)-.5),y0=2.3;X=mix(x0,x,u);Z=mix(z0,z,u);y=mix(y0,gy,u*u*.8+u*.2)}}else{const v=t-tl;y=gy+.16*Math.abs(Math.sin(Math.min(v*13,6.283)))*Math.exp(-v*9)}E.put(J.gn,i,X,y,Z,s)});E.fin(J.gn,1000);
  r.toneMappingExposure=1.0;look(kf(t,[[102.45,[.45,1.05,3.05]],[105.1,[-.1,.80,2.75]]]),kf(t,[[102.45,[0,.10,.2]],[105.1,[0,.16,.1]]]),32)};S17.sc=Gs;
-const S18=t=>{C.U.uT.value=t;for(const o of[J.gr,J.cl,J.gn])o.visible=false;for(const o of[J.w1,J.w2,J.fg])o.visible=true;Gs.fog.near=14;Gs.fog.far=75;J.wu.uG.value=.05+Math.max(0,t-105.08)*1.9;J.wu.uR.value=(t-105.85)*1.15;r.toneMappingExposure=1.02;look(kf(t,[[105.08,[.25,.62,3.1]],[107.2,[-.2,1.45,3.5]]]),kf(t,[[105.08,[0,.62,-2]],[107.2,[0,1.0,-3]]]),36)};S18.sc=Gs;
+const S18=t=>{C.U.uT.value=t;for(const o of[J.gr,J.cl,J.gn])o.visible=false;for(const o of[J.w1,J.w2,J.fg])o.visible=true;Gs.fog.near=14;Gs.fog.far=75;J.wu.uG.value=.03+Math.max(0,t-105.08)*1.0;J.wu.uR.value=(t-105.98)*1.25;r.toneMappingExposure=1.02;look(kf(t,[[105.08,[.25,.62,3.1]],[107.2,[-.2,1.45,3.5]]]),kf(t,[[105.08,[0,.62,-2]],[107.2,[0,1.0,-3]]]),36)};S18.sc=Gs;
 // ------------------------------------------------ S19 bowls of rice, to the horizon
 const Rs=new THREE.Scene();const Y={};
 const initR=async()=>{Rs.environment=A.environment;Rs.environmentIntensity=.32;Rs.background=new THREE.Color('#1a0f08');Rs.fog=new THREE.Fog('#4a2a12',9,46);const wm=new THREE.MeshLambertMaterial({map:await E.tex('wood_table_worn_Diffuse.jpg',14,14,1),color:'#b98a60',emissive:'#1c1009'});Y.tb=E.mesh(new THREE.PlaneGeometry(90,90),wm,[0,0,-30],Rs,0);Y.tb.rotation.x=-Math.PI/2;

@@ -6,7 +6,7 @@ D=json.load(open(d+'meta.json'))['dur'];N=round(D*30);fs=sorted(glob.glob(d+'fr/
 miss=[i for i in range(N) if not os.path.exists(d+f'fr/{i:04d}.jpg')]
 if miss: sys.exit(f'缺 {len(miss)} 帧，先补渲: {miss[:10]}')
 kb=min(9000,int(90*8*1024/D-200))
-subprocess.run(['ffmpeg','-loglevel','error','-y','-framerate','30','-i',d+'fr/%04d.jpg','-i',d+'C.wav','-af','loudnorm=I=-15:TP=-1.5:LRA=11','-c:v','libx264','-preset','medium','-crf','19','-maxrate',f'{kb}k','-bufsize',f'{2*kb}k','-vf','scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709','-c:a','aac','-b:a','192k','-ar','44100','-frames:v',str(N),'-shortest','-movflags','+faststart',d+'final.mp4'],check=True)
+subprocess.run(['ffmpeg','-loglevel','error','-y','-framerate','30','-i',d+'fr/%04d.jpg','-i',d+'C.wav','-af','loudnorm=I=-15:TP=-1.5:LRA=11','-c:v','libx264','-preset','veryfast','-crf','19','-maxrate',f'{kb}k','-bufsize',f'{2*kb}k','-vf','scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709','-c:a','aac','-b:a','192k','-ar','44100','-frames:v',str(N),'-shortest','-movflags','+faststart',d+'final.mp4'],check=True)
 print('final.mp4',round(os.path.getsize(d+'final.mp4')/1e6,1),'MB')
 a=np.stack([np.asarray(Image.open(f).convert('L').resize((96,54))).astype(np.float32) for f in fs[:N]])
 df=np.abs(np.diff(a,axis=0)).mean((1,2))

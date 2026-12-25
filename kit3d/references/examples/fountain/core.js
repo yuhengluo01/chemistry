@@ -133,7 +133,7 @@ export class Rig{constructor(par,o={}){const g=this.g=new THREE.Group();par.add(
  set(o={}){const g=this.g;g.visible=o.vis??true;if(!g.visible)return;g.position.set(o.x||0,o.y||0,o.z||0);const O=g.position;for(const u of[this.pu,this.wu,this.tu,this.du])u.uO.value.copy(O);this.tu.uO.value.x+=this.tx;this.du.uO.value.x+=this.dx;
  const L=o.L??-1.29;this.body.visible=this.top.visible=L>-1.09;this.pu.uL.value=L;this.pu.uW.value=o.W??.014;this.top.scale.setScalar(rAt(L)*.985);const c=o.pc||[[.22,4.2,1.5],[.46,.004,.10]];this.pu.uAb.value.setRGB(...c[0]);this.pu.uSc.value.setRGB(...c[1]);
  const B=o.B??-2.28;this.wu.uL.value=B;this.wu.uW.value=o.BW??.004;this.wtop.scale.setScalar(BK.r-.038);const wc=o.wc||[[.30,.10,.07],[.20,.29,.31]];this.wu.uAb.value.setRGB(...wc[0]);this.wu.uSc.value.setRGB(...wc[1]);
- this.tu.uL.value=o.T??B;const q=o.bulb??0;this.bulb.scale.set(1+.34*q,1+.04*q,1-.60*q);this.bulb.position.y=0;this.du.uL.value=mix(-.82,-1.60,o.dre??0);
+ this.tu.uL.value=o.T??B;const q=o.bulb??0;this.bulb.scale.set(1-.52*q,1+.05*q,1+.34*q);this.bulb.position.y=0;this.du.uL.value=mix(-.82,-1.60,o.dre??0);
  this.st.visible=o.st??true;this.bk.visible=o.bk??true;this.fl.visible=o.fl??true;this.dr.visible=o.dr??true;this.tb.visible=o.tb??true;this.clip.visible=o.clip!=null;if(o.clip!=null){this.c1.position.y=.024+.05*o.clip;this.c2.position.y=-.024-.05*o.clip}}}
 // dark polished lab bench: blurred mirror of the backdrop + contact shade + pink caustic
 export const bU={uPk:{value:0},uCx:{value:0},uRa:{value:.85}};
