@@ -1,0 +1,4 @@
+// node kit/render.mjs <slug> k n   (env S scale, STEP frame step, O out dir)
+import fs from 'fs';import {open,ROOT} from './cap.mjs';const[,,slug,k_,n_]=process.argv;const k=+k_,n=+n_,st=+(process.env.STEP||1);const D=JSON.parse(fs.readFileSync(`${ROOT}/ep/${slug}/meta.json`)).dur;const N=Math.round(D*30);const O=`${ROOT}/ep/${slug}/${process.env.O||'fr'}`;fs.mkdirSync(O,{recursive:true});let s=null,c=0;
+for(let f=k*st;f<N;f+=n*st){const o=`${O}/${String(f).padStart(4,'0')}.jpg`;if(fs.existsSync(o))continue;for(let a=0;a<4;a++){try{s=s||await open(slug);const d=await s.p.evaluate(([t])=>window.F(t,{q:.95}),[f/30]);fs.writeFileSync(o+'.t'+k,Buffer.from(d.split(',')[1],'base64'));fs.renameSync(o+'.t'+k,o);break}catch(e){console.log('retry',f,String(e).slice(0,300));if(s)await s.close();s=null}}
+ if(++c%150==0){await s.close();s=null}if(c%50==0)console.log(new Date().toISOString().slice(11,19),f+'/'+N)}if(s)await s.close();console.log('DONE',k);process.exit(0)
